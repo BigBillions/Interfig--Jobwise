@@ -1,29 +1,157 @@
-Interfig Jobwise Assessment License
+INTERFIG RESOURCE GLOBAL LTD.
+PROPRIETARY SOFTWARE AND EVALUATION LICENCE
 
+Project: Interfig Jobwise
 Copyright (c) 2026 Interfig Resource Global Ltd. All rights reserved.
 
-This source code is published so that reviewers, funders, judges and
-evaluators can read it and assess the project.
+IMPORTANT
+Interfig Jobwise is proprietary software. This repository is made available
+for assessment by competition judges, funders, reviewers, academic assessors
+and other persons expressly authorised by Interfig Resource Global Ltd.
+Access to the repository does not grant an open-source licence or permission
+to use the software for business, production or other commercial purposes.
 
-You MAY:
-  - view and read the source code;
-  - download it and run it on your own computer for the sole purpose of
-    evaluating the project (for example, for an ideathon, grant, funding or
-    academic review);
-  - use the GitHub features that GitHub's own Terms of Service allow, such as
-    viewing and forking within GitHub.
+1. OWNERSHIP
 
-You MAY NOT, without prior written permission from Interfig Resource Global Ltd:
-  - copy, modify, merge or distribute the code, in whole or in part;
-  - use it, or anything derived from it, for any commercial purpose;
-  - host it, or any derivative of it, as a service for other people;
-  - remove or alter this licence, copyright notices or the credit line
-    "Developed by Interfig Resource Global Ltd";
-  - use the name "Jobwise", "Interfig" or the Interfig logo
-    (static/interfig-logo.jpg) in a way that suggests endorsement.
+Interfig Resource Global Ltd. ("Interfig") retains all right, title and
+interest in and to Interfig Jobwise, including its source code, original
+documentation, software design, branding and other materials owned by
+Interfig, together with all associated intellectual property rights.
 
-The software is provided "as is", without warranty of any kind. To the extent
-the law allows, the authors are not liable for any claim or damage arising
-from its use.
+This licence does not transfer ownership of the software or any intellectual
+property to you. Components, libraries, datasets and services owned by third
+parties remain subject to their respective licences and terms.
 
-For permission or partnership enquiries, contact: [add your official email].
+2. LIMITED EVALUATION PERMISSION
+
+Subject to the conditions in this licence, Interfig grants a person or
+organisation authorised to evaluate Interfig Jobwise a limited, non-exclusive,
+non-transferable and non-sublicensable permission to:
+
+a. access and review the source code and documentation for the sole purpose
+   of assessing the project;
+b. download or make temporary working copies reasonably necessary for that
+   assessment; and
+c. run the software in a controlled, non-production environment solely to
+   examine or demonstrate its functionality as part of that assessment.
+
+Any local configuration or modification must be limited to what is reasonably
+necessary to run or evaluate the project. It must not be distributed,
+published, deployed for public use or used to create or operate a competing
+or commercial product.
+
+Evaluation may include a competition, grant review, funding assessment,
+academic assessment, due diligence exercise or another assessment expressly
+approved by Interfig.
+
+3. RESTRICTIONS
+
+Unless Interfig gives prior written permission, you must not:
+
+a. use the software, in whole or in part, for a commercial purpose, including
+   offering paid access, providing it as a service, or using it to support a
+   revenue-generating operation;
+b. deploy, host or make the software available to the public or to customers,
+   users or other third parties, whether for payment or free of charge;
+c. distribute, publish, sublicense, sell, rent, lease or otherwise provide
+   copies of the software or modified versions to another person;
+d. create, market or distribute a product or service derived from the
+   software, except for temporary local changes strictly permitted under
+   Section 2 for evaluation;
+e. remove, obscure or alter copyright notices, this licence or other
+   proprietary notices included in the software;
+f. use the Interfig or Jobwise names, logos, visual identity or other marks
+   in a manner that implies ownership, sponsorship, approval or endorsement
+   by Interfig; or
+g. claim authorship of, or represent the software as, a product developed
+   by you or another party.
+
+Nothing in this section restricts rights that cannot lawfully be restricted
+under applicable law.
+
+4. NO GENERAL PUBLIC OR COMMERCIAL LICENCE
+
+The availability of this repository on GitHub is for evaluation visibility
+and does not grant the public a general licence to use, adapt, distribute,
+host or commercialise Interfig Jobwise.
+
+Any GitHub feature, including viewing, downloading or forking, remains
+subject to GitHub's own terms and technical rules. Any copy or fork obtained
+through GitHub remains subject to this licence. A GitHub fork does not grant
+additional rights or permission to reuse the software beyond the evaluation
+permissions stated in Section 2.
+
+5. COMMERCIAL USE AND PERMISSION
+
+All commercial use is restricted. Commercial use, production deployment,
+integration into a commercial offering, redistribution, sublicensing,
+white-labelling or other use outside the limited evaluation permission
+requires prior written authorisation and a separate written agreement
+signed by an authorised representative of Interfig Resource Global Ltd.
+
+No partnership, investment, employment, funding discussion or evaluation
+process automatically grants such permission.
+
+6. THIRD-PARTY COMPONENTS
+
+The project may include or depend on third-party software, libraries,
+services or other materials. Those components are not relicensed by this
+document and remain governed by their respective owners' licences and
+terms. Where a third-party licence grants rights that cannot be overridden
+by this licence, that third-party licence applies to the relevant component.
+
+7. CONFIDENTIALITY AND RESPONSIBLE HANDLING
+
+Where evaluation gives you access to non-public information, credentials,
+personal data or other confidential material, you must handle it lawfully
+and securely and must not disclose or misuse it. Do not use real user data,
+production credentials or live payment details when evaluating the project
+unless Interfig has expressly authorised that activity and appropriate
+safeguards are in place.
+
+8. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY
+
+The software is provided "AS IS" and "AS AVAILABLE", without warranties or
+conditions of any kind, whether express, implied or statutory, including
+without limitation warranties of merchantability, fitness for a particular
+purpose, title and non-infringement, to the maximum extent permitted by law.
+
+To the maximum extent permitted by applicable law, Interfig Resource Global
+Ltd. and its contributors shall not be liable for indirect, incidental,
+special, exemplary or consequential loss, or for loss of data, profits,
+business, revenue or goodwill arising out of or in connection with the
+software or this licence.
+
+Nothing in this licence excludes or limits liability where such exclusion
+or limitation is prohibited by applicable law.
+
+9. TERMINATION
+
+The permissions granted under this licence end automatically if you breach
+its terms. Upon termination, you must stop using the software and delete
+copies in your possession or control, except to the extent retention is
+required by law. Interfig may also withdraw evaluation permission by written
+notice.
+
+10. GOVERNING LAW
+
+This licence is governed by the laws of the Federal Republic of Nigeria.
+Subject to any mandatory legal requirements, disputes arising from this
+licence shall be submitted to the courts of competent jurisdiction in
+Abuja, Federal Capital Territory, Nigeria.
+
+11. PERMISSION AND ENQUIRIES
+
+For written permission, commercial licensing, partnership or other enquiries,
+contact Interfig Resource Global Ltd. through its official company
+communication channels or the contact details published on its official
+website.
+
+12. ACCEPTANCE
+
+By accessing, downloading or using the software, you acknowledge that you
+have read and agree to comply with this licence. If you do not agree, you
+must not access, download or use the software.
+
+Developed and owned by Interfig Resource Global Ltd.
+All rights reserved.
