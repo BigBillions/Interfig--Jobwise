@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block body %}
+<header class="lnav"><span class="brand">Jobwise</span><nav><a href="#plans">Plans</a><a href="{{ url_for('feedback') }}">Feedback</a><a href="{{ url_for('login') }}">Log in</a><a class="btn" href="{{ url_for('register') }}">Start free</a></nav></header>
+<section class="hero"><div><h1>Stop scrolling job boards. Let Jobwise do the searching.</h1>
+<p class="lead">Upload your CV once. Every morning Jobwise finds new roles in Nigeria and worldwide, ranks them by how well you fit, and writes a cover letter for each. You decide what gets sent.</p>
+<p class="row"><a class="btn" href="{{ url_for('register') }}">Create a free account</a><a class="btn ghost" href="#how">See how it works</a></p>
+{% if DEMO %}<form method="post" action="{{ url_for('start_demo') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Try the live demo (no sign-up)</button></form>{% endif %}</div>
+<div class="card sample" aria-label="Example matches"><p class="muted">Example matches</p><ul class="jobs">
+<li><span class="score" style="--s:92"><b>92</b></span><span class="info"><strong>Security Operations Manager</strong><small>Abuja &middot; Letter ready</small></span></li>
+<li><span class="score" style="--s:81"><b>81</b></span><span class="info"><strong>Risk and Compliance Lead</strong><small>Remote &middot; Letter ready</small></span></li>
+<li><span class="score" style="--s:64"><b>64</b></span><span class="info"><strong>Training Programme Officer</strong><small>Lagos &middot; Apply on site</small></span></li></ul></div></section>
+<section id="how"><h2>How it works</h2><ol class="steps">
+<li><strong>Add your CV and target roles.</strong> Paste it or upload a PDF.</li>
+<li><strong>Review ranked matches each day.</strong> The best fits come first, with a short reason on paid plans.</li>
+<li><strong>Edit the letter, then apply.</strong> Jobwise emails employers who list a contact address, and links you to the rest.</li>
+<li><strong>Never miss a date.</strong> Track interviews, get reminders, and send follow-ups on schedule.</li></ol></section>
+<section><h2>Learn, practise, get hired</h2><p class="lead">Short courses for remote roles in customer support, data analysis, digital marketing and IT support. Rehearse interview answers and practise in a virtual lab, with instant feedback. Free with every account.</p></section>
+<section><h2>You stay in control</h2><p class="lead">Choose what Jobwise may do for you: draft letters only, apply after you approve, or apply automatically to strong matches. Sign-in is protected by email confirmation and two-factor login.</p></section>
+<section id="plans"><h2>Plans</h2><p class="muted">Monthly prices. Annual billing gives two months free.</p>
+<div class="plans">{% for k, p in PLANS.items() %}<div class="card plan"><h3>{{ p.name }}</h3>
+<p class="price">{% if k == 'free' %}Free{% else %}&#8358;{{ '{:,}'.format(p.ngn) }}<small> or ${{ p.usd }} / month</small>{% endif %}</p>
+<ul>{% for x in p.perks %}<li>{{ x }}</li>{% endfor %}</ul><a class="btn {{ '' if k == 'pro' else 'ghost' }}" href="{{ url_for('register') }}">{{ 'Start free' if k == 'free' else 'Choose ' ~ p.name }}</a></div>{% endfor %}</div>
+<p class="muted">Pay by card or bank transfer. Naira prices apply to accounts in Nigeria; others pay in US dollars.</p></section>
+{% endblock %}

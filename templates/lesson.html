@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<a href="{{ url_for('learn.track', t=t) }}" class="muted">&larr; {{ tr.name }}</a><h1>{{ ls.title }}</h1>
+<div class="card lesson">{% for p in ls.body.split('\n\n') %}<p>{{ p }}</p>{% endfor %}</div>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">{{ 'Next' if n + 1 < tr.lessons|length else 'Finish and take the quiz' }}{{ '' if done else ' (mark done)' }}</button></form>{% endblock %}

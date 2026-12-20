@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes: ["app_data:/app/instance"]
+  caddy:                       # gets and renews the HTTPS certificate automatically
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: ["DOMAIN=${DOMAIN}"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    depends_on: [app]
+volumes:
+  app_data:
+  caddy_data:

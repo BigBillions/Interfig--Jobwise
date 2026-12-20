@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Pay by bank transfer</h1>
+<div class="card"><p>Send <strong>{{ '{:,}'.format(p.amount) }} {{ p.currency }}</strong> for the {{ PLANS[p.plan].name }} plan ({{ p.term }}) to:</p>
+<p><strong>{{ bank.BANK_ACCOUNT_NUMBER }}</strong><br>{{ bank.BANK_ACCOUNT_NAME }}, {{ bank.BANK_NAME }}</p>{% if bank.BANK_NOTE %}<p class="muted">{{ bank.BANK_NOTE }}</p>{% endif %}
+<p>Use this reference as the transfer narration: <code>{{ p.reference }}</code></p></div>
+{% if p.status == 'pending' %}<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>After paying, tell us the sender name and date<textarea name="note" rows="3">{{ p.proof_note }}</textarea></label><button class="btn">I have paid</button></form>
+{% else %}<p class="note">Status: {{ p.status }}</p>{% endif %}{% endblock %}

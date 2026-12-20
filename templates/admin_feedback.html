@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>Feedback and complaints</h1>
+{% for f in rows %}<div class="card slim {{ 'done' if f.status == 'done' }}"><strong>{{ f.kind }}{% if f.name %} from {{ f.name }}{% endif %}</strong>
+<small>{{ f.created_at.strftime('%d %b %Y %H:%M') }}{% if f.email %} &middot; {{ f.email }}{% endif %}</small><p class="desc">{{ f.message }}</p>
+{% if f.status != 'done' %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ f.id }}"><button class="link">Mark handled</button></form>{% endif %}</div>
+{% else %}<p class="muted">Nothing yet.</p>{% endfor %}{% endblock %}

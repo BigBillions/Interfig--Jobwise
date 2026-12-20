@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<section class="auth"><div class="auth-side"><h1>Your next role, found while you sleep.</h1>
+<p>Jobwise searches every morning, ranks roles against your CV, and drafts the letters. You decide what gets sent.</p></div>
+<form method="post" class="card"><h2>{{ 'Create your account' if mode=='register' else 'Welcome back' }}</h2>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if mode=='register' %}<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Country<select name="country"><option value="NG">Nigeria</option><option value="GH">Ghana</option><option value="KE">Kenya</option><option value="ZA">South Africa</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="OTHER">Other</option></select></label>{% endif %}
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Password<input type="password" name="password" required minlength="10" autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}"></label>
+{% if mode=='register' %}<small>At least 10 characters.</small>
+<label class="radio"><input type="checkbox" name="agree" required> I agree to the <a href="{{ url_for('terms') }}" target="_blank">Terms</a> and <a href="{{ url_for('privacy') }}" target="_blank">Privacy Policy</a>.</label>{% endif %}
+<button class="btn">{{ 'Create account' if mode=='register' else 'Log in' }}</button>
+<p class="alt">{% if mode=='register' %}Have an account? <a href="{{ url_for('login') }}">Log in</a>{% else %}New here? <a href="{{ url_for('register') }}">Create an account</a><br><a href="{{ url_for('forgot') }}">Forgot your password?</a>{% endif %}</p></form></section>{% endblock %}

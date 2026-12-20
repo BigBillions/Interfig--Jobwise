@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h1>Bank transfers</h1>
+{% for p in rows %}<div class="card slim"><strong>{{ users[p.user_id].email }}: {{ PLANS[p.plan].name }} ({{ p.term }}), {{ p.amount }} {{ p.currency }}</strong>
+<small>{{ p.reference }} &middot; {{ p.created_at.strftime('%d %b %Y %H:%M') }} &middot; {{ p.status }}</small>{% if p.proof_note %}<small>{{ p.proof_note }}</small>{% endif %}
+{% if p.status == 'pending' %}<div class="row"><form method="post" action="{{ url_for('billing.admin_decide', pid=p.id, act='approve') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Approve</button></form>
+<form method="post" action="{{ url_for('billing.admin_decide', pid=p.id, act='reject') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn ghost">Reject</button></form></div>{% endif %}</div>
+{% else %}<p class="muted">No bank transfers yet.</p>{% endfor %}{% endblock %}

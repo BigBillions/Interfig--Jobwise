@@ -1,0 +1,3 @@
+{% if res %}<div class="card"><p class="muted">Your score</p><p class="big">{{ res.score }}%</p>
+<ul class="fb">{% for ok, label, tip in res['items'] %}<li class="{{ 'y' if ok else 'n' }}"><strong>{{ label }}</strong><br><small>{{ tip }}</small></li>{% endfor %}</ul>
+{% if res.ai %}<h3>Coach feedback</h3><p class="desc">{{ res.ai }}</p>{% elif res.limited %}<p class="muted">You have used today's AI coaching reviews. The instant feedback above is still free. <a href="{{ url_for('billing.billing') }}">See plans</a> for more.</p>{% endif %}</div>{% endif %}

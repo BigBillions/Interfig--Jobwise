@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="head"><div><h1>Today's matches</h1>
+<p class="muted">{% if nxt %}Next interview: {{ nxt.company }}, {{ nxt.when.strftime('%a %d %b, %H:%M') }}{% else %}No interviews scheduled.{% endif %}</p></div>
+<form method="post" action="{{ url_for('run_now') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Search now</button></form></div>
+{% if not jobs %}<div class="card empty"><h3>No matches yet</h3><p>Add your CV and target roles in <a href="{{ url_for('profile') }}">Profile &amp; settings</a>, then choose Search now.</p></div>{% endif %}
+<ul class="jobs">{% for j in jobs %}<li><a href="{{ url_for('job', jid=j.id) }}">
+<span class="score" style="--s:{{ j.score }}"><b>{{ j.score }}</b></span>
+<span class="info"><strong>{{ j.title }}</strong><small>{{ j.company }} &middot; {{ j.location }} &middot; {{ j.source }}</small>{% if j.reason %}<small>{{ j.reason }}</small>{% endif %}</span>
+<span class="tag {{ j.status }}">{{ {'drafted':'Letter ready','applied':'Applied','manual':'Apply on site','new':'Low match'}[j.status] }}</span></a></li>{% endfor %}</ul>{% endblock %}

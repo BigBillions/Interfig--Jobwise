@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<a href="{{ url_for('learn.track', t=L.track) }}" class="muted">&larr; Back to course</a><h1>{{ L.title }}</h1><p>{{ L.brief }}</p>
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if L.type == 'text' %}<label>Your answer<textarea name="answer" rows="9" required></textarea></label><button class="btn">Check my answer</button>
+{% elif L.type == 'formula' %}<table class="sheet"><tr><th></th><th>A: Region</th><th>B: Sales</th></tr>{% for i in range(L.table.A|length) %}<tr><td>{{ i + 2 }}</td><td>{{ L.table.A[i] }}</td><td>{{ '{:,}'.format(L.table.B[i]) }}</td></tr>{% endfor %}</table>
+{% for label, c in L.tasks %}<label>{{ loop.index }}. {{ label }}<input name="f{{ loop.index0 }}" placeholder="=SUM(B2:B9)" autocomplete="off"></label>{% endfor %}<button class="btn">Check formulas</button>
+{% elif L.type == 'checklist' %}<p class="mono card">{{ L.email }}</p>{% for o, flag, why in L.options %}<label class="radio"><input type="checkbox" name="pick" value="{{ loop.index0 }}"> {{ o }}</label>{% endfor %}<button class="btn">Check my answers</button>
+{% elif L.type == 'terminal' %}<div class="term">{% for c, out in hist %}&gt; {{ c }}
+{{ out }}
+{% else %}Type a command below, for example: ipconfig{% endfor %}</div>
+<label>Command<input name="cmd" autocomplete="off" placeholder="ping 8.8.8.8"></label><button name="action" value="run" class="btn ghost">Run command</button>
+<hr><label>Your diagnosis<select name="diagnosis">{% for o in L.options %}<option>{{ o }}</option>{% endfor %}</select></label><button name="action" value="diagnose" class="btn">Submit diagnosis</button>{% endif %}</form>
+{% include '_feedback.html' %}{% endblock %}

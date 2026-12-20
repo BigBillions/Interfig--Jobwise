@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<section class="auth"><div class="auth-side"><h1>One more step.</h1><p>Enter the 6-digit code from your authenticator app, or one of your backup codes.</p></div>
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Authentication or backup code<input name="code" autocomplete="one-time-code" required autofocus></label>
+<button class="btn">Verify and log in</button></form></section>{% endblock %}

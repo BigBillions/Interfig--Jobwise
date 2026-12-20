@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h1>Security</h1>
+{% if codes %}<div class="card"><h2>Your backup codes</h2><p>Save these somewhere safe now. Each code works once if you lose your phone. They will not be shown again.</p>
+<ul class="codes">{% for c in codes %}<li>{{ c }}</li>{% endfor %}</ul><a class="btn" href="{{ url_for('security') }}">I have saved them</a></div>
+{% elif current_user.totp_enabled %}<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Two-factor login is on</h2>
+<p class="muted">Enter a current authenticator code to change anything here.</p><label>Authentication code<input name="code" inputmode="numeric" maxlength="6" required></label>
+<div class="row"><button name="action" value="regen" class="btn ghost">Make new backup codes</button><button name="action" value="off" class="btn ghost">Turn off</button></div></form>
+{% else %}<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Turn on two-factor login</h2>
+<p>Scan this code with Google Authenticator, Microsoft Authenticator or Authy, then enter the 6-digit code it shows.</p>
+<img class="qr" src="{{ qr }}" alt="Authenticator QR code"><p class="muted">Cannot scan? Enter this key manually: <code>{{ key }}</code></p>
+<label>Authentication code<input name="code" inputmode="numeric" maxlength="6" required></label><button class="btn">Turn on</button></form>{% endif %}{% endblock %}

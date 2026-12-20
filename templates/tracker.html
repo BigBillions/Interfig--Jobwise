@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h1>Interviews &amp; follow-ups</h1>
+<div class="two"><section><h2>Interviews</h2>
+{% for i in interviews %}<div class="card slim"><strong>{{ i.company }}</strong><span>{{ i.role }}</span><small>{{ i.when.strftime('%a %d %b %Y, %H:%M') }}</small><a href="{{ url_for('learn.interview') }}">Practise for this interview</a></div>{% else %}<p class="muted">No interviews yet. Add one below, or paste an invitation and the date is read for you.</p>{% endfor %}
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="interview">
+<label>Organisation<input name="company" required></label><label>Role<input name="role"></label>
+<label>Date and time<input type="datetime-local" name="when"></label>
+<label>Or paste invitation text<textarea name="invite" rows="3"></textarea></label><button class="btn">Add interview</button></form></section>
+<section><h2>Follow-ups</h2>
+{% for f in followups %}<div class="card slim {{ 'done' if f.done }}"><strong>{{ f.company }}</strong><small>Due {{ f.due.strftime('%d %b %Y') }}{{ ' (sent)' if f.done }}</small>
+{% if not f.done %}<form method="post" action="{{ url_for('fu_done', fid=f.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">Mark done</button></form>{% endif %}</div>{% else %}<p class="muted">Applications sent by email add a 7-day follow-up automatically.</p>{% endfor %}
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="followup">
+<label>Organisation<input name="company" required></label><label>Contact email<input type="email" name="email"></label>
+<label>Follow up on<input type="date" name="due" required></label><button class="btn">Add follow-up</button></form></section></div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<a href="{{ url_for('dashboard') }}" class="muted">&larr; Back to matches</a>
+<h1>{{ j.title }}</h1><p class="muted">{{ j.company }} &middot; {{ j.location }} &middot; Match {{ j.score }}/100 &middot; <a href="{{ j.url }}" target="_blank" rel="noopener noreferrer">Open listing</a></p>{% if j.reason %}<p class="reason">{{ j.reason }}</p>{% endif %}
+{% set tk = suggest_track(j.title ~ ' ' ~ j.description) %}{% if tk %}<div class="card"><h3>Prepare for this role</h3><p class="muted">Build skills and practise interviews: {{ TR[tk].name }}.</p><div class="row"><a class="btn ghost" href="{{ url_for('learn.track', t=tk) }}">Open the course</a><a class="btn ghost" href="{{ url_for('learn.interview', track=tk) }}">Practise interview</a></div></div>{% endif %}
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Cover letter (edit freely)<textarea name="letter" rows="14">{{ j.letter }}</textarea></label>
+<p class="muted">{% if j.contact_email %}Application goes to {{ j.contact_email }}.{% else %}No contact email found, so you will apply on the listing page.{% endif %}</p>
+<div class="row"><button name="action" value="save" class="btn ghost">Save letter</button>
+{% if j.status in ('drafted','new') and 'approve' in plan.modes %}<button name="action" value="apply" class="btn">Approve and apply</button>{% endif %}
+<button name="action" value="skip" class="btn ghost">Skip job</button></div></form>
+<details class="card"><summary>Job description</summary><p class="desc">{{ j.description[:4000] }}</p></details>{% endblock %}

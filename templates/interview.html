@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<a href="{{ url_for('learn.index') }}" class="muted">&larr; Learn</a><h1>Interview practice</h1>
+<form method="get" class="row" style="align-items:end"><label>Role<select name="track">{% for k, name in choices %}<option value="{{ k }}" {{ 'selected' if k == track }}>{{ name }}</option>{% endfor %}</select></label><button class="btn ghost">New question</button></form>
+<div class="card"><p class="muted">Question {{ idx + 1 }} of {{ n }}</p><h2 style="font-size:1.4rem">{{ q }}</h2>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="track" value="{{ track }}"><input type="hidden" name="q" value="{{ idx }}">
+<label>Your answer (speak it aloud first, then type it)<textarea name="answer" rows="8" required>{{ res.answer if res and res.answer else '' }}</textarea></label>
+<p class="muted">Tip: use a real example, say what you did, and finish with a result.</p><button class="btn">Get feedback</button></form></div>
+{% include '_feedback.html' %}{% endblock %}

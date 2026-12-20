@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<section class="auth"><div class="auth-side"><h1>Tell us what you think.</h1>
+<p>Jobwise is an early prototype. Comments, complaints and ideas shape what we build next. You can write without an account.</p></div>
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>This is a<select name="kind"><option>Comment</option><option>Complaint</option><option>Idea</option><option>Question</option></select></label>
+<label>Your message<textarea name="message" rows="6" required minlength="5" maxlength="2000"></textarea></label>
+<label>Your name (optional)<input name="name" autocomplete="name"></label>
+<label>Email, if you want a reply (optional)<input type="email" name="email" autocomplete="email"></label>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn">Send</button></form></section>{% endblock %}

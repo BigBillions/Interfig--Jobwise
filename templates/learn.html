@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Learn</h1><p class="muted">Short courses for remote roles, interview practice and a virtual lab. Free with your account.</p>
+<div class="row" style="margin:14px 0"><a class="btn" href="{{ url_for('learn.interview') }}">Practise an interview</a></div>
+<div class="grid" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{% for k, t in tracks.items() %}<a href="{{ url_for('learn.track', t=k) }}" class="card" style="text-decoration:none;color:inherit"><h3>{{ t.name }}</h3><p class="muted">{{ t.blurb }}</p>
+<div class="bar-track"><div class="bar-fill" style="width:{{ 100 * stats[k].n // stats[k].total }}%"></div></div><small>{{ stats[k].n }} of {{ stats[k].total }} lessons{% if stats[k].quiz is not none %} &middot; quiz best {{ stats[k].quiz }}%{% endif %}</small></a>{% endfor %}</div>{% endblock %}

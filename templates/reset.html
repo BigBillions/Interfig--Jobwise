@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<section class="auth"><div class="auth-side"><h1>Choose a new password.</h1><p>Use at least 10 characters. A phrase of several words works well.</p></div>
+<form method="post" class="card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>New password<input type="password" name="password" required minlength="10" autocomplete="new-password" autofocus></label>
+<label>Confirm new password<input type="password" name="confirm" required minlength="10" autocomplete="new-password"></label>
+<button class="btn">Save new password</button></form></section>{% endblock %}
